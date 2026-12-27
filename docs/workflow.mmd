@@ -1,0 +1,16 @@
+flowchart TD
+  A[User request] --> B{Intent classification}
+  B -->|Study goals| C[Goal Agent]
+  B -->|Focus session| D[Focus Coach]
+  B -->|Habit review| E[Habit Agent]
+  B -->|Notes| F[Notes Agent]
+  C --> G[Choose next action]
+  D --> H[Recommend 25-minute block]
+  E --> I[Find one recovery step]
+  F --> J[Link note to goal]
+  G --> K[Coach response]
+  H --> K
+  I --> K
+  J --> K
+  K --> L[User decides and logs result]
+  L --> M[(Browser local storage)]

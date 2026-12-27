@@ -1,0 +1,14 @@
+flowchart LR
+  U[Muzamil] --> UI[React study workspace]
+  UI --> ORC[Intent classifier and orchestrator]
+  ORC --> GOAL[Goal Agent]
+  ORC --> FOCUS[Focus Coach]
+  ORC --> HABIT[Habit Agent]
+  ORC --> NOTES[Notes Agent]
+  GOAL --> DATA[(Synthetic study data)]
+  FOCUS --> STORE[(Browser local storage)]
+  HABIT --> STORE
+  NOTES --> STORE
+  DATA --> EVID[Explainable response]
+  STORE --> EVID
+  EVID --> UI
