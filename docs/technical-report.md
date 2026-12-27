@@ -1,126 +1,237 @@
-# Muzamil AI — Study Coach
-## Intelligent multi-agent study assistant
+# Muzamil AI
+## Study Coach — Deep Learning Assignment 02
 
-**Deep Learning Assignment 02 · Technical report**  
-**Project:** Muzamil AI — Study Coach  
-**Repository:** To be connected to the owner’s `Muzamil-pwn5` repository  
-**Interface:** React and Vite  
+**Student project:** Muzamil Abbas  
+**GitHub:** https://github.com/Muzamil-pwn5/study-coach  
+**Application:** React + Vite  
 **Reference implementation:** Python  
-**Data policy:** Synthetic assignment data and user-created browser data only
+**Submission date:** 28 December 2026
+
+> **Project identity:** Muzamil AI is a study-focused multi-agent assistant. It is intentionally different from Rafay AI. Its core workflow is built around goals, focus sessions, habits, and notes rather than email, inbox, meetings, or calendar planning.
 
 ---
 
-## Abstract
+## Executive summary
 
-Muzamil AI is a browser-based study coach that coordinates specialist agents for study goals, focus sessions, habits, and note organization. A natural-language request is classified, routed to the relevant agents, and returned with an explainable coaching result. The product is intentionally different from Rafay AI. It does not use email triage, inbox management, calendar planning, meetings, or faculty-workflow features.
+Muzamil AI turns a student’s natural-language study request into a small, explainable action. A request is classified, routed to specialist agents, and displayed with an agent trace. The user can then create a goal, start a 25-minute focus block, update a habit, or organize a note.
 
-The package includes a working multi-view website, a dependency-light Python implementation, a reproducible notebook experiment, synthetic study data, architecture diagrams, screenshots, tests, and this report. The prototype stores user changes in browser local storage and does not connect to private accounts.
+The prototype demonstrates a complete web application, four cooperating agents, browser-local persistence, a Python reference implementation, a deep-learning baseline notebook, synthetic data, rendered diagrams, test evidence, and a professional report. It does not use private credentials or claim access to external accounts.
 
-## 1. Problem and objectives
+### What is different in this version
 
-Students often have goals, revision notes, focus problems, and inconsistent study habits at the same time. A useful assistant should turn a vague study request into one practical next action.
+| Rafay AI | Muzamil AI |
+|---|---|
+| Faculty productivity assistant | Student study coach |
+| Email, Inbox, Planner, meetings | Study Map, Focus Room, Habit Lab, Notes |
+| Calendar and academic coordination | Focus-time logging and habit recovery |
+| Approval-gated external-workflow concepts | Local, user-controlled study actions |
+| Light professional command center | Dark-indigo study cockpit with cyan and violet signals |
 
-Muzamil AI has five objectives:
+---
 
-1. Classify natural-language study requests into goal, focus, habit, or note intents.
-2. Route each intent to one or more specialist agents.
-3. Suggest a small action that can be completed and logged.
-4. Keep agent reasoning visible through an agent trace.
-5. Preserve user control by keeping all prototype state local to the browser.
+## 1. Assignment interpretation
 
-## 2. User-facing system
+The assignment asks for an intelligent personal assistant that understands instructions, coordinates specialized agents, uses memory and planning, demonstrates a deep-learning component, and provides reproducible submission artifacts.
 
-The website opens with a local-time greeting addressed to Muzamil. The dashboard shows focus minutes, active goals, habit streaks, and note count. The interface uses a dark-indigo study-cockpit theme with cyan, violet, amber, and pink signals.
+Muzamil AI applies those requirements to a student study domain. The assistant does not pretend to connect to Gmail or Google Calendar. Instead, it demonstrates the same agent-based principles with study goals, focus history, habit state, and revision notes.
 
-The navigation contains Dashboard, Study map, Focus room, Habit lab, and Notes. Study map supports adding and removing goals. Focus room provides a real 25-minute timer with pause, reset, and session logging. Habit lab supports daily completion toggles, streak changes, and habit creation. Notes supports search, creation, and deletion.
+### Requirement coverage
 
-The browser stores goals, habits, notes, and logged focus minutes under Muzamil-specific local-storage keys. Refreshing the page keeps these user-created records in the same browser.
+| Assignment area | Muzamil AI implementation | Evidence |
+|---|---|---|
+| Natural-language interaction | Keyword-based intent classifier with confidence and agent routing | `src/agents.js`, `python/muzamil_ai_agents.py` |
+| Context and memory | Browser-local goals, habits, notes, and focus minutes | `src/App.jsx`, local-storage keys, `data/sample_data.json` |
+| Specialized agents | Goal Agent, Focus Coach, Habit Agent, Notes Agent | `src/agents.js`, agent console |
+| Planning and orchestration | Multi-agent routing selects one or more agents for each request | `src/agents.js`, `docs/workflow.mmd` |
+| Deep-learning component | TF-IDF intent classifier and cosine-similarity note retrieval baseline | `notebooks/deep_learning_experiment.ipynb` |
+| Dataset or sample information | Synthetic study goals, habits, and notes | `data/sample_data.json` |
+| Architecture documentation | System architecture and workflow diagrams | `docs/architecture.mmd`, `docs/rendered/` |
+| Evaluation | Automated routing tests, build check, manual scenario checks | `tests/agents.test.js`, Section 7 |
+| Working demonstration | Dashboard, Study Map, Focus Room, Habit Lab, Notes | `docs/screenshots/`, `docs/demo-script.md` |
+| Technical report | This report in Markdown, PDF, and Word formats | `docs/technical-report.*` |
+| Installation instructions | npm and Python reproduction commands | `README.md`, Section 9 |
 
-## 3. System architecture
+The email, academic-faculty, and calendar examples in the assignment are represented by a different student-centered domain so the friend’s system remains functionally distinct from Rafay AI. The submission documents this design choice instead of claiming unsupported external integrations.
 
-The React interface sends a request to an intent classifier and orchestrator. The orchestrator selects Goal Agent, Focus Coach, Habit Agent, or Notes Agent. Each agent returns a structured result with a name, status, summary, and evidence payload. The response is shown in the agent console.
+---
+
+## 2. Product design
+
+### 2.1 User flow
+
+1. Muzamil opens the dashboard and sees current study metrics.
+2. He chooses a quick action or enters a natural-language request.
+3. The classifier identifies the strongest study intent.
+4. The orchestrator selects the relevant specialist agents.
+5. The agent console shows the route and response evidence.
+6. Muzamil performs or logs the suggested action.
+7. Browser-local state updates the dashboard and remains available after refresh.
+
+### 2.2 Main views
+
+- **Dashboard:** local-time greeting, study metrics, quick actions, and agent trace.
+- **Study Map:** add, inspect, and remove study goals.
+- **Focus Room:** run, pause, reset, and log a 25-minute focus session.
+- **Habit Lab:** mark habits complete, update streaks, and add a habit.
+- **Notes:** search, add, and remove revision notes.
+
+### 2.3 Visual system
+
+The interface uses a dark-indigo base with cyan, violet, amber, and pink accents. Cards, compact labels, status pills, and animated controls create a study-cockpit layout. This replaces Rafay AI’s lighter faculty command-center pattern.
+
+---
+
+## 3. Multi-agent architecture
+
+The interface sends a user request to the intent classifier and orchestrator. The orchestrator chooses the relevant specialist agents. Each agent returns a structured result with a name, status, summary, and evidence payload.
 
 ![Muzamil AI system architecture](rendered/architecture.png)
 
-*Figure 1. Study-goal, focus, habit, and notes architecture.*
+*Figure 1. Muzamil AI system architecture.*
 
-The Python reference implementation follows the same contract. It can run without external services and prints JSON for a single request or an interactive session.
+### Agent responsibilities
 
-## 4. Multi-agent workflow
+| Agent | Input | Output |
+|---|---|---|
+| Goal Agent | Active goals and a planning request | Priority goal and next action |
+| Focus Coach | Focus request or goal context | 25-minute study block and session rule |
+| Habit Agent | Habit state and streaks | Recovery step or consistency suggestion |
+| Notes Agent | Search query and study notes | Matching note and goal-link suggestion |
 
-The workflow begins with a natural-language study request. The classifier identifies the strongest intent and selects the agents needed for that request. The final response recommends a small study action. The user then decides whether to add a goal, start a focus session, update a habit, or save a note.
+The Python implementation mirrors this interface. Its `AgentResult` object makes every response inspectable and easy to test.
+
+---
+
+## 4. Workflow and contextual memory
+
+The workflow starts with a natural-language request. Intent scores determine the route. Some requests activate two agents because study planning often needs both a goal decision and a focus recommendation.
 
 ![Muzamil AI multi-agent workflow](rendered/workflow.png)
 
 *Figure 2. Intent routing and local study-action workflow.*
 
-| Agent | Responsibility | Example output |
-|---|---|---|
-| Goal Agent | Reviews active goals and chooses the next priority | Nearest goal and next action |
-| Focus Coach | Creates a distraction-light study block | 25-minute focus session |
-| Habit Agent | Reviews streaks and suggests recovery | Ten-minute minimum session |
-| Notes Agent | Indexes and links study notes | Matching revision note |
+The browser acts as the prototype memory layer. These keys store only the student’s local study state:
 
-## 5. Deep-learning and model component
+- `muzamil-study-goals`
+- `muzamil-habits`
+- `muzamil-notes`
+- `muzamil-focus-minutes`
 
-The notebook provides an educational machine-learning baseline for intent classification. Short study instructions are converted into TF-IDF vectors. A logistic-regression classifier learns labels for goals, focus, habits, and notes.
+No private account data is sent to a server. A user can remove goals, habits, and notes from the interface.
 
-The notebook also demonstrates note retrieval with cosine similarity. A new revision query is compared with stored study notes, and the closest records are returned as supporting context.
+---
 
-The current baseline is intentionally lightweight and inspectable. A production version could use Transformer embeddings and a larger labeled dataset. The web application would still consume the same intent, confidence, and evidence fields.
+## 5. Deep-learning component
 
-## 6. Data and privacy
+The notebook demonstrates an educational supervised-learning baseline. Study requests are converted into TF-IDF vectors. Logistic regression predicts one of four labels: `goals`, `focus`, `habits`, or `notes`.
 
-The repository uses synthetic goals, habits, notes, and metrics in `data/sample_data.json`. User-created records are stored in browser local storage for the prototype.
+The second experiment uses cosine similarity for note retrieval. Stored revision notes are vectorized, then compared with a new query. The highest-scoring notes are returned as contextual evidence for the Notes Agent.
 
-The system does not include private credentials or external account connectors. It does not send messages, change calendars, or perform other external side effects. Users can delete the records they create through the interface.
+This design demonstrates the model contract without hiding the decision process behind an external API. A production system could replace TF-IDF with Transformer embeddings while keeping the same agent interfaces.
 
-## 7. Evaluation
+### Model pipeline
 
-The included evidence combines automated frontend tests, build checks, and manual browser scenarios.
+```text
+User request
+    ↓
+Text normalization
+    ↓
+TF-IDF vectorization
+    ↓
+Logistic-regression intent classifier
+    ↓
+Confidence + selected agents
+    ↓
+Structured coaching response
+```
 
-| Measure | Result | Interpretation |
-|---|---:|---|
-| Agent-routing tests | 3/3 | Goal, focus, and notes routing pass |
-| Production build | Passed | Vite build completes successfully |
-| Browser scenarios | 4/4 | Goal, focus, habit, and notes flows demonstrated |
-| Timer behavior | 25 minutes | Focus room starts at the required session length |
-| Persistence check | Passed | Local goals, habits, notes, and focus minutes survive refresh |
+### Why this baseline was selected
 
-The notebook provides the model experiment. The JavaScript tests verify the application routing contract. These results describe the prototype and should be rerun after changes.
+- It is reproducible with common Python libraries.
+- It makes feature extraction and classification visible.
+- It works with a small educational dataset.
+- It can be replaced later without changing the UI or agent contract.
 
-## 8. Demonstration evidence
+The report does not present the small illustrative dataset as production-grade evidence. The notebook and tests are included so the work can be rerun and extended.
+
+---
+
+## 6. Data, privacy, and safety
+
+The project uses synthetic goals, habits, notes, and metrics. User-created data stays in browser local storage. The prototype contains no credentials and has no Gmail, Google Calendar, or external notification connector.
+
+The system does not report an external action as completed. It does not send messages, modify calendars, or upload user study data. Ambiguous requests fall back to general study support and can be clarified by the user.
+
+---
+
+## 7. Evaluation and test evidence
+
+### Automated evidence
+
+| Check | Result |
+|---|---:|
+| Agent-routing tests | 3/3 passed |
+| Production build | Passed |
+| Python request smoke test | Passed |
+| ZIP integrity check | Passed |
+| Browser scenario coverage | 4/4 demonstrated |
+
+The automated tests cover study planning, focus coaching, and note organization. The build check confirms that the production bundle can be generated.
+
+### Manual scenarios
+
+1. **Study goal planning:** route to Goal Agent and Focus Coach, then add a goal.
+2. **Focus coaching:** open Focus Room, start and pause the timer, and log a session.
+3. **Habit review:** toggle a habit and add a recovery habit.
+4. **Note organization:** search, add, and remove a revision note.
+
+### Screenshots
 
 ![Dashboard](screenshots/home-dashboard.png)
 
-*Figure 3. Muzamil AI dashboard with study metrics and agent console.*
+*Figure 3. Dashboard with study metrics and agent console.*
 
-![Focus room](screenshots/focus-room.png)
+![Focus Room](screenshots/focus-room.png)
 
-*Figure 4. Focus room with the 25-minute study timer.*
+*Figure 4. Focus Room with the 25-minute timer and session controls.*
 
-![Habit lab](screenshots/habit-lab.png)
+![Habit Lab](screenshots/habit-lab.png)
 
-*Figure 5. Habit lab with streaks, completion states, and habit creation.*
+*Figure 5. Habit Lab with streaks, completion state, and habit creation.*
 
-The complete demonstration sequence is documented in `docs/demo-script.md`. It covers study goal planning, focus logging, habit review, and note organization.
+The full click-by-click demonstration is in `docs/demo-script.md`.
 
-## 9. Limitations and failure cases
+---
 
-The prototype uses a small synthetic dataset and a keyword-based browser classifier. Ambiguous requests can be routed to general study support. The timer is a browser feature and does not provide notifications when the tab is closed. Local storage is not a shared or encrypted database.
+## 8. Limitations and failure cases
 
-A production implementation should add a larger held-out dataset, confidence calibration, user accounts, encrypted persistence, sync controls, and a clear deletion policy. It should also ask a clarifying question when the intent confidence is low.
+The browser classifier uses a small keyword vocabulary. It can misclassify an ambiguous request. The notebook dataset is illustrative and should be expanded before measuring production accuracy. Browser local storage is not a shared database and does not provide encrypted synchronization.
 
-## 10. Reproduction instructions
+The timer runs in the browser and is not a background notification service. The current product intentionally excludes external email and calendar integrations. These limits are documented so the prototype does not claim capabilities it does not implement.
 
-Install and run the frontend:
+A production extension would add a larger labeled dataset, calibrated confidence thresholds, Transformer embeddings, authenticated storage, deletion controls, and optional authorized connectors.
+
+---
+
+## 9. Reproduction instructions
+
+### Frontend
 
 ```bash
 npm install
 npm run dev
 ```
 
-Run the Python reference implementation:
+The development server uses port `3010`.
+
+### Tests and production build
+
+```bash
+npm test
+npm run build
+```
+
+### Python reference implementation
 
 ```bash
 python3 python/muzamil_ai_agents.py \
@@ -128,38 +239,36 @@ python3 python/muzamil_ai_agents.py \
   --data data/sample_data.json
 ```
 
-Run the interactive Python mode:
-
-```bash
-python3 python/muzamil_ai_agents.py
-```
-
-Run the frontend tests and production build:
-
-```bash
-npm test
-npm run build
-```
-
-The notebook uses the packages listed in `python/requirements.txt`:
+### Notebook
 
 ```bash
 pip install -r python/requirements.txt
 jupyter notebook notebooks/deep_learning_experiment.ipynb
 ```
 
-## 11. Repository contents
+### Repository
 
-- `src/` — React interface, agent orchestration, styles, and study data.
-- `python/muzamil_ai_agents.py` — inspectable Python study-coach implementation.
-- `notebooks/deep_learning_experiment.ipynb` — study-intent classification and note retrieval experiment.
-- `data/sample_data.json` — synthetic goals, habits, and notes.
-- `docs/rendered/` — architecture and workflow images.
-- `docs/screenshots/` — dashboard, focus room, and habit lab evidence.
-- `docs/demo-script.md` — step-by-step demonstration procedure.
-- `docs/submission-checklist.md` — assignment requirement mapping.
-- `docs/technical-report.pdf` — PDF version of this report.
+The complete project is available at:
+
+`https://github.com/Muzamil-pwn5/study-coach`
+
+---
+
+## 10. Submission package contents
+
+- `src/` — React application, agent routing, study data, and styles.
+- `python/muzamil_ai_agents.py` — Python multi-agent reference implementation.
+- `notebooks/deep_learning_experiment.ipynb` — model and retrieval experiment.
+- `data/sample_data.json` — synthetic dataset.
+- `docs/architecture.mmd` and `docs/rendered/architecture.png` — system architecture.
+- `docs/workflow.mmd` and `docs/rendered/workflow.png` — multi-agent workflow.
+- `docs/screenshots/` — working-interface evidence.
+- `docs/demo-script.md` — demonstration procedure.
+- `docs/submission-checklist.md` — assignment mapping.
+- `README.md` — installation and execution instructions.
+- `docs/technical-report.pdf` — formatted report.
+- `docs/technical-report.docx` — Word report.
 
 ## Conclusion
 
-Muzamil AI demonstrates a working multi-agent study assistant with goal planning, timed focus sessions, habit tracking, and note organization. Its agent roles, visual language, storage keys, and user workflow are distinct from Rafay AI. The package separates interface, routing, specialist agents, model evidence, and local state so the prototype can be tested and extended.
+Muzamil AI is a complete, inspectable study assistant prototype. It applies multi-agent orchestration, contextual browser memory, a reproducible machine-learning baseline, and a practical web interface to a student workflow. Its design, theme, agent responsibilities, and core functions are distinct from Rafay AI while preserving the assignment’s central requirement: coordinated intelligent assistance supported by a documented model component and reproducible evidence.
